@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шпаргалка: электротехника (50 вопросов)</title>
+<style>
+:root{--ink:#1c2431;--mut:#5b6675;--acc:#24406b;--line:#dbe2ec;--soft:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#eef1f6;color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.sheet{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px 26px;box-shadow:0 0 0 1px #fff,0 0 0 3px #e4eaf3}
+.top{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+h1{font-size:21px;margin:0 0 4px;color:var(--acc)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+h2{font-size:15px;margin:18px 0 8px;color:var(--acc);padding-bottom:5px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 6px}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#eef2f8;font-weight:600}
+td.n{width:26px;text-align:center;color:var(--mut);font-size:12px}
+.f{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#1d3350}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13.5px}
+.foot{margin-top:16px;font-size:12.5px;color:var(--mut)}
+a{color:var(--acc)}
+@media print{body{background:#fff;padding:0;font-size:12px}.sheet{border:0;box-shadow:none;border-radius:0;padding:0}table{font-size:11.5px}th,td{padding:3px 5px}.top{display:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">Электротехника и электроника · 2 курс · для тетради</div>
+  <h1>Шпаргалка: 50 вопросов на одном листе</h1>
+  <p class="sub">Слева номер вопроса из билетов, справа — ответ одной строкой. Полные ответы: части 1 и 2.</p>
+
+  <h2>1. Электростатика и ёмкость (1–5)</h2>
+  <table>
+    <tr><td class="n">1</td><td><span class="f">F = k·|q1·q2|/r²</span>; k = 1/(4πε0) = 9·10⁹ Н·м²/Кл²; ε0 = 8,85·10⁻¹² Ф/м</td></tr>
+    <tr><td class="n">2</td><td><span class="f">E = F/q</span> [В/м]; <span class="f">φ = W/q</span> [В]; <span class="f">U = φ1 − φ2 = A/q</span>; в однородном поле <span class="f">E = U/d</span></td></tr>
+    <tr><td class="n">3</td><td><span class="f">C = q/U</span> [Ф]; 1 Ф = 1 Кл/1 В; мкФ = 10⁻⁶, нФ = 10⁻⁹, пФ = 10⁻¹²</td></tr>
+    <tr><td class="n">4</td><td>Две обкладки + диэлектрик; <span class="f">C = ε0·ε·S/d</span>. Применение: фильтры, сглаживание, контуры, пуск двигателей, cos φ</td></tr>
+    <tr><td class="n">5</td><td>Параллельно: <span class="f">C = C1 + C2</span>; последовательно: <span class="f">1/C = 1/C1 + 1/C2</span></td></tr>
+  </table>
+
+  <h2>2. Постоянный ток: законы и соединения (6–14)</h2>
+  <table>
+    <tr><td class="n">6</td><td>Участок: <span class="f">I = U/R</span>; полная цепь: <span class="f">I = E/(R + r)</span>, <span class="f">U = E − I·r</span></td></tr>
+    <tr><td class="n">7</td><td>Последовательно: <span class="f">R = R1 + R2</span>, I общий, U_i = I·R_i. Параллельно: <span class="f">1/R = 1/R1 + 1/R2</span>, U общее</td></tr>
+    <tr><td class="n">8</td><td>Ветвь — один ток между двумя узлами; узел — сходятся 3+ ветви; контур — замкнутый путь</td></tr>
+    <tr><td class="n">9</td><td>Разветвлённая цепь — есть узел с 3+ ветвями. Параллельно: одно напряжение, токи складываются, R падает</td></tr>
+    <tr><td class="n">10</td><td>I закон: <span class="f">ΣI = 0</span> (что втекло — вытекло). II закон: <span class="f">ΣE = ΣI·R</span></td></tr>
+    <tr><td class="n">11</td><td>Баланс: <span class="f">Σ E·I = Σ I²·R</span> — мощность источников = мощность потребителей</td></tr>
+    <tr><td class="n">12</td><td>Последовательно — один ток через все. Схема: R1+R2+R3 плюс (R4 ∥ R5), <span class="f">R = R1+R2+R3 + R4·R5/(R4+R5)</span></td></tr>
+    <tr><td class="n">13</td><td><span class="f">P = U·I·cos φ</span> [Вт], <span class="f">Q = U·I·sin φ</span> [вар], <span class="f">S = U·I = √(P² + Q²)</span> [В·А]</td></tr>
+    <tr><td class="n">14</td><td><span class="f">R = ΣR_i</span>, <span class="f">U_i = I·R_i</span>, делитель напряжения U_i/U_j = R_i/R_j</td></tr>
+  </table>
+
+  <h2>3. Трёхфазный ток: мощности и схемы (15, 23, 24, 26, 43, 46)</h2>
+  <table>
+    <tr><td class="n">15</td><td>Симметрично: <span class="f">P = √3·U_л·I_л·cos φ</span>, <span class="f">S = √3·U_л·I_л</span>. Несимметрично: <span class="f">P = P_a + P_b + P_c</span></td></tr>
+    <tr><td class="n">23</td><td>Три обмотки со сдвигом 120°: <span class="f">e = E_m·sin(ωt)</span>, <span class="f">sin(ωt − 120°)</span>, <span class="f">sin(ωt + 120°)</span>; сумма = 0</td></tr>
+    <tr><td class="n">24</td><td>Звезда: <span class="f">I_л = I_ф</span>, <span class="f">U_л = 1,73·U_ф</span> (400/230 В); ноль выравнивает фазы</td></tr>
+    <tr><td class="n">26</td><td>Треугольник: <span class="f">U_л = U_ф</span>, <span class="f">I_л = 1,73·I_ф</span>; нуля нет</td></tr>
+    <tr><td class="n">43</td><td>«Звезда — больше напряжение, треугольник — больше ток». Звезда→треугольник: мощность ×3</td></tr>
+    <tr><td class="n">46</td><td>Схемы: Y–Y (с нулём и без), Y–Δ, Δ–Y, Δ–Δ. Генераторы — звезда с нейтралью</td></tr>
+  </table>
+
+  <h2>4. Измерения (16, 25, 32)</h2>
+  <table>
+    <tr><td class="n">16</td><td>Амперметр — <b>последовательно</b>, R_А → 0; шунт <span class="f">R_ш = R_А/(n − 1)</span></td></tr>
+    <tr><td class="n">25</td><td>Вольтметр — <b>параллельно</b>, R_V → ∞; добавочное <span class="f">R_д = R_V·(n − 1)</span></td></tr>
+    <tr><td class="n">32</td><td>I [А], U [В], E [В], R [Ом], G [См], P [Вт], Q [вар], S [В·А], C [Ф], L [Гн], f [Гц]</td></tr>
+  </table>
+
+  <h2>5. Переменный ток: параметры и графики (17, 18, 22, 31, 33, 36, 38, 42)</h2>
+  <table>
+    <tr><td class="n">17</td><td><span class="f">f = 1/T</span>, <span class="f">ω = 2πf = 314 рад/с</span> при 50 Гц, <span class="f">U = U_m/√2 = 0,707·U_m</span>, среднее <span class="f">0,637·U_m</span></td></tr>
+    <tr><td class="n">18</td><td><span class="f">e = E_m·sin ωt</span>, <span class="f">E_m = B·S·ω·N</span>; вектор длиной E_m вращается с ω</td></tr>
+    <tr><td class="n">22</td><td>Активное R: ток и напряжение в фазе (φ = 0), <span class="f">P = I²R</span>, Q = 0</td></tr>
+    <tr><td class="n">31</td><td>Индуктивность: ток <b>отстаёт</b> на 90°, <span class="f">X_L = 2πf·L</span>, P_ср = 0</td></tr>
+    <tr><td class="n">33</td><td>Ёмкость: ток <b>опережает</b> на 90°, <span class="f">X_C = 1/(2πf·C)</span>, P_ср = 0</td></tr>
+    <tr><td class="n">36</td><td><span class="f">u = U_m·sin(ωt + ψ)</span>, <span class="f">U = 0,707·U_m</span>; сдвиг фаз <span class="f">φ = ψ_u − ψ_i</span></td></tr>
+    <tr><td class="n">38</td><td>На волновой: пик = амплитуда, расстояние между пиками = T, уровень 0,707·U_m = действующее</td></tr>
+    <tr><td class="n">42</td><td><span class="f">u = U_m·sin ωt</span>; 230 В действующее → 325 В амплитудное</td></tr>
+  </table>
+
+  <h2>6. Расчёт цепей переменного тока (19, 27, 29, 30, 34, 39, 40, 41, 37)</h2>
+  <table>
+    <tr><td class="n">19</td><td>R–L: <span class="f">Z = √(R² + X_L²)</span>, <span class="f">cos φ = R/Z</span>, <span class="f">U = √(U_R² + U_L²)</span></td></tr>
+    <tr><td class="n">27</td><td>R–L–C: <span class="f">Z = √(R² + (X_L − X_C)²)</span>, <span class="f">I = U/Z</span>, <span class="f">tg φ = (X_L − X_C)/R</span></td></tr>
+    <tr><td class="n">29</td><td>Три подобных треугольника: R–X–Z, I_а–I_р–I, P–Q–S, общий угол φ</td></tr>
+    <tr><td class="n">30</td><td>Смешанное: сначала параллельный участок, потом последовательное сложение</td></tr>
+    <tr><td class="n">34</td><td>Неразветвлённая RLC: три случая — индуктивный, ёмкостный, резонанс (φ = 0)</td></tr>
+    <tr><td class="n">39</td><td>R–L: <span class="f">Z = √(R² + X_L²)</span>; R=3, X_L=4 → Z=5, cos φ = 0,6</td></tr>
+    <tr><td class="n">40</td><td>R–C: <span class="f">Z = √(R² + X_C²)</span>, <span class="f">φ = arctg(X_C/R)</span>, ток опережает</td></tr>
+    <tr><td class="n">41</td><td>Диаграмму строят от тока: U_R вдоль, U_L вверх, U_C вниз, U — замыкающая</td></tr>
+    <tr><td class="n">37</td><td><span class="f">cos φ = P/S</span>; повышают конденсаторами: <span class="f">C = P·(tg φ1 − tg φ2)/(ω·U²)</span></td></tr>
+  </table>
+
+  <h2>7. Резонансы (20, 21)</h2>
+  <table>
+    <tr><td class="n">20</td><td>Резонанс напряжений (послед. RLC): <span class="f">X_L = X_C</span>, <span class="f">f0 = 1/(2π√(LC))</span>; Z = R min, I max, U_L = U_C могут быть &gt; U</td></tr>
+    <tr><td class="n">21</td><td>Резонанс токов (параллельно L ∥ C): <span class="f">1/(ωL) = ωC</span>, тот же f0; ток в общей цепи min, Z max</td></tr>
+  </table>
+
+  <h2>8. Аварийные режимы трёхфазной сети (44, 45)</h2>
+  <table>
+    <tr><td class="n">44</td><td>Треугольник, обрыв фазы: две фазы последовательно на U_л → на каждой U_л/2, мощность резко падает</td></tr>
+    <tr><td class="n">45</td><td>Звезда с нулём: обрыв фазы — остальные работают нормально. <b>Обрыв нуля при несимметрии</b> — на лёгкой фазе до 400 В, приборы горят. КЗ фазы на ноль — на других 400 В</td></tr>
+  </table>
+
+  <h2>9. Электроника (47–50)</h2>
+  <table>
+    <tr><td class="n">47</td><td>Тиристор: 4 слоя p-n-p-n, 3 перехода; диодный (динистор) открывается при U_вкл, закрывается при I &lt; I_уд</td></tr>
+    <tr><td class="n">48</td><td>Выпрямители: <span class="f">однополупериодный U_д = 0,45·U_2</span>; <span class="f">мостовой 0,9·U_2</span>; <span class="f">3-фазный нулевой 1,17·U_2ф</span>; <span class="f">мостовой 2,34·U_2ф = 1,35·U_л</span></td></tr>
+    <tr><td class="n">49</td><td>Стабилизаторы: параметрический (стабилитрон), компенсационный (ООС, 7805), импульсный (КПД 90 %); тока — на транзисторе/микросхеме</td></tr>
+    <tr><td class="n">50</td><td>Усилитель: <span class="f">Ku = U_вых/U_вх</span>, <span class="f">Kp = Ku·Ki</span>; АЧХ, КПД, искажения; режимы A (≤50 %), B (78,5 %), AB, C, D (90 %)</td></tr>
+  </table>
+
+  <div class="note"><b>Что спросят точно:</b> закон Ома для полной цепи · два закона Кирхгофа · Z = √(R² + (X_L − X_C)²) · треугольник мощностей · звезда/треугольник и множитель 1,73 · резонанс f0 = 1/(2π√(LC)) · cos φ и способ его повышения · формулы выпрямителей.</div>
+
+  <p class="foot">Полные ответы: <a href="ekz-elektro-1.html">часть 1 (1–26)</a> · <a href="ekz-elektro-2.html">часть 2 (27–50)</a>. Схемы нарисованы текстом — легко перечертить в тетрадь.</p>
+</div>
+</body>
+</html>
