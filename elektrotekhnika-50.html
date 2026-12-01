@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Электротехника и электроника — 50 вопросов со схемами</title>
+<style>
+:root{--ink:#243141;--blue:#2f5b9e;--line:#dee6f1;--soft:#f5f8fd;--gray:#7c8b9c}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(165deg,#0b1e33 0%,#12375c 48%,#0a1828 100%);line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:820px;margin:0 auto}
+.hd{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:12px 14px;color:#eaf3ff}
+.hd b{font-size:17px;display:block;margin-bottom:3px}
+.hd span{font-size:12px;color:#bcd2ea}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.tb{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#dbe9ff;padding:7px 11px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.tb.on{background:#fff;color:#153a63;font-weight:600;border-color:#fff}
+.sheet{background:#fff;border-radius:28px;padding:16px 13px 24px;border:1px solid #cddcee;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #dbe6f4,0 16px 34px rgba(0,0,0,.32)}
+.sec{display:none}.sec.on{display:block}
+.q{border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.q h3{margin:0;font-size:14.5px;color:#1c4c86;display:flex;gap:7px;align-items:baseline;line-height:1.3}
+.num{flex:0 0 auto;min-width:22px;height:22px;line-height:22px;text-align:center;font-size:11.5px;border-radius:8px;background:#e8f0fb;color:#2f5b9e;font-weight:700}
+.q p{margin:5px 0 0;font-size:13.5px}
+.q p b{color:#16375c}
+.figbox{margin:8px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+svg.fig{color:#2f5b9e;width:232px;max-width:100%;height:auto;background:var(--soft);border:1px solid #e6eef9;border-radius:12px}
+.cap{font-size:11px;color:var(--gray);flex:1 1 110px;min-width:100px}
+.note{background:#eef4fe;border-left:4px solid #3b6ec4;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+.note b{color:#1c4c86}
+.warn{background:#fdf1f1;border-left:4px solid #c0504d;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+.warn b{color:#a13b38}
+.ok{background:#eefaf1;border-left:4px solid #3f9e5f;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+.ok b{color:#2b7a47}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th,td{border:1px solid #e0e9f5;padding:6px 7px;text-align:left;vertical-align:top}
+th{background:#f2f7fd;color:#1c4c86}
+.copy{background:#12375c;color:#eaf3ff;border-radius:12px;padding:10px 12px;font-size:12.5px;white-space:pre-wrap;margin:8px 0;font-family:ui-monospace,monospace;line-height:1.5}
+h2{font-size:15px;margin:14px 0 8px;color:#1c4c86}
+.qq{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:13px}
+.qq b{display:block;margin-bottom:5px;color:#16375c}
+.qq label{display:block;padding:4px 0;font-size:13px;cursor:pointer}
+#res{font-weight:600;font-size:13px;margin:8px 0}
+.btn{background:#2f5b9e;color:#fff;border:0;border-radius:11px;padding:10px 16px;font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer}
+.true{color:#2b7a47}.false{color:#a13b38}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<g id="ir"><rect x="-12" y="-4.5" width="24" height="9" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.7"/></g>
+<g id="ic"><line x1="-3" y1="-9" x2="-3" y2="9" stroke="currentColor" stroke-width="2"/><line x1="3" y1="-9" x2="3" y2="9" stroke="currentColor" stroke-width="2"/></g>
+<g id="il"><path d="M-11 0a5.5 5.5 0 0 1 11 0a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="1.8"/></g>
+<g id="iA"><circle r="8" fill="#fff" stroke="currentColor" stroke-width="1.7"/><text y="3.4" font-size="9" text-anchor="middle" fill="currentColor">A</text></g>
+<g id="iV"><circle r="8" fill="#fff" stroke="currentColor" stroke-width="1.7"/><text y="3.4" font-size="9" text-anchor="middle" fill="currentColor">V</text></g>
+<g id="ax"><line x1="0" y1="0" x2="52" y2="0" stroke="currentColor" stroke-width="1.3"/><path d="M52 0l-5-3v6z" fill="currentColor"/><line x1="0" y1="0" x2="0" y2="-40" stroke="currentColor" stroke-width="1.3"/><path d="M0 -40l-3 5h6z" fill="currentColor"/></g>
+</defs></svg>
+
+<div class="wrap">
+<div class="hd"><b>⚡ Электротехника и электроника — 50 вопросов</b><span>Каждый вопрос со своей схемой · шпаргалка к экзамену · 2 курс</span></div>
+
+<div class="tabs" id="tabs">
+<button class="tb on" data-t="s1">⚡ Электростатика</button>
+<button class="tb" data-t="s2">🔌 Постоянный ток</button>
+<button class="tb" data-t="s3">📐 Мощность</button>
+<button class="tb" data-t="s4">🌊 Переменный ток</button>
+<button class="tb" data-t="s5">🔺 Трёхфазные</button>
+<button class="tb" data-t="s6">💡 Электроника</button>
+<button class="tb" data-t="s7">🧪 Тест</button>
+</div>
+
+<div class="sheet">
+
+<section class="sec on" id="s1">
+<div class="note"><b>Что учить в первую очередь:</b> закон Кулона с ε₀, напряжение как разность потенциалов U = φ₁ − φ₂, ёмкость C = q/U и формулу плоского конденсатора C = ε·ε₀·S/d. И запомни: конденсаторы при последовательном соединении ёмкость <i>уменьшают</i>.</div>
+
+<div class="q"><h3><span class="num">1</span>Закон Кулона. Электрическая постоянная</h3>
+<p>Заряд q — свойство тел вступать в электромагнитные взаимодействия, единица — Кулон (Кл). Сила двух точечных зарядов в вакууме: <b>F = (1/(4π·ε₀))·|q₁·q₂|/r²</b>, где <b>ε₀ ≈ 8,85·10⁻¹² Ф/м</b>.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<circle cx="58" cy="44" r="14" fill="#eaf1fc" stroke="currentColor" stroke-width="1.7"/><text x="58" y="49" font-size="14" text-anchor="middle" fill="currentColor">+</text>
+<circle cx="174" cy="44" r="14" fill="#eaf1fc" stroke="currentColor" stroke-width="1.7"/><text x="174" y="49" font-size="14" text-anchor="middle" fill="currentColor">−</text>
+<path d="M75 44h30" stroke="currentColor" stroke-width="1.6"/><path d="M105 44l-6-3.5v7z" fill="currentColor"/>
+<path d="M157 44h-30" stroke="currentColor" stroke-width="1.6"/><path d="M127 44l6-3.5v7z" fill="currentColor"/>
+<text x="58" y="70" font-size="10" text-anchor="middle" fill="currentColor">q₁</text>
+<text x="174" y="70" font-size="10" text-anchor="middle" fill="currentColor">q₂</text>
+<text x="116" y="22" font-size="10" text-anchor="middle" fill="currentColor">F</text>
+<text x="116" y="66" font-size="9" text-anchor="middle" fill="#7c8b9c">r</text>
+</svg><div class="cap">Сила направлена по линии, соединяющей заряды. Увеличили r в 2 раза — сила упала в 4 раза.</div></div></div>
+
+<div class="q"><h3><span class="num">2</span>Электрическое поле, напряжённость, потенциал</h3>
+<p>Поле действует на заряды силой. Напряжённость <b>E = F/q</b> (В/м) — силовая характеристика; потенциал <b>φ = Wп/q</b> (В) — энергетическая; напряжение <b>U = φ₁ − φ₂ = A/q</b>.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<circle cx="58" cy="42" r="12" fill="#eaf1fc" stroke="currentColor" stroke-width="1.7"/><text x="58" y="47" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<g stroke="currentColor" stroke-width="1.2" fill="none">
+<path d="M72 42h42"/><path d="M58 28v-14"/><path d="M58 56v14"/><path d="M44 42h-16"/><path d="M70 30l10-10"/></g>
+<path d="M114 42l-5-3v6z" fill="currentColor"/>
+<path d="M48 28l3-5-6 1z" fill="currentColor"/>
+<circle cx="140" cy="42" r="3" fill="currentColor"/><circle cx="190" cy="42" r="3" fill="currentColor"/>
+<path d="M140 52h50" stroke="#7c8b9c" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="140" y="66" font-size="9" text-anchor="middle" fill="#7c8b9c">φ₁</text>
+<text x="190" y="66" font-size="9" text-anchor="middle" fill="#7c8b9c">φ₂</text>
+<text x="165" y="34" font-size="9" text-anchor="middle" fill="currentColor">U</text>
+<text x="118" y="24" font-size="9" text-anchor="middle" fill="currentColor">E</text>
+</svg><div class="cap">Линии E выходят из «+». Между двумя точками поля всегда есть напряжение U = φ₁ − φ₂.</div></div></div>
+
+<div class="q"><h3><span class="num">3</span>Электрическая ёмкость</h3>
+<p>Способность накапливать заряд: <b>C = q/U</b>. Единица — Фарад (Ф); дольные: 1 мкФ = 10⁻⁶ Ф, 1 нФ = 10⁻⁹ Ф, 1 пФ = 10⁻¹² Ф.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<path d="M40 42h44" stroke="currentColor" stroke-width="1.7"/>
+<g transform="translate(92,42)"><use href="#ic"/></g>
+<path d="M100 42h48" stroke="currentColor" stroke-width="1.7"/>
+<text x="86" y="20" font-size="11" text-anchor="middle" fill="currentColor">+q</text>
+<text x="102" y="20" font-size="11" text-anchor="middle" fill="currentColor">−q</text>
+<text x="150" y="36" font-size="11" fill="currentColor">U</text>
+<text x="70" y="60" font-size="10" fill="#7c8b9c">C = q / U</text>
+<text x="40" y="72" font-size="9" fill="#7c8b9c">Ф = Кл / В</text>
+</svg><div class="cap">Чем больше заряд при том же напряжении, тем больше ёмкость.</div></div></div>
+
+<div class="q"><h3><span class="num">4</span>Конденсатор и его устройство</h3>
+<p>Накопитель заряда и энергии поля. Плоский: две обкладки площадью S на расстоянии d с диэлектриком ε: <b>C = ε·ε₀·S/d</b>. Применение: фильтры питания, пуск двигателей, компенсация реактивной мощности, колебательные контуры.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<line x1="78" y1="18" x2="78" y2="66" stroke="currentColor" stroke-width="3"/>
+<line x1="122" y1="18" x2="122" y2="66" stroke="currentColor" stroke-width="3"/>
+<text x="66" y="44" font-size="12" text-anchor="end" fill="currentColor">+</text>
+<text x="134" y="44" font-size="12" fill="currentColor">−</text>
+<path d="M78 76h44" stroke="#7c8b9c" stroke-width="1"/><path d="M78 72v8M122 72v8" stroke="#7c8b9c" stroke-width="1"/>
+<text x="100" y="14" font-size="10" text-anchor="middle" fill="currentColor">d</text>
+<text x="100" y="44" font-size="10" text-anchor="middle" fill="#7c8b9c">ε</text>
+<text x="100" y="76" font-size="9" text-anchor="middle" fill="#7c8b9c">S</text>
+<text x="150" y="44" font-size="10" fill="currentColor">C = ε·ε₀·S / d</text>
+</svg><div class="cap">Больше площадь и ε — ёмкость растёт; больше зазор d — падает.</div></div></div>
+
+<div class="q"><h3><span class="num">5</span>Соединение конденсаторов</h3>
+<p>Последовательно: q₁ = q₂, U = U₁ + U₂, ёмкость <b>уменьшается</b>: 1/Cэкв = 1/C₁ + 1/C₂ (для двух: Cэкв = C₁·C₂/(C₁+C₂)). Параллельно: U одинаково, Cэкв = C₁ + C₂ + ...</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<text x="54" y="14" font-size="9" text-anchor="middle" fill="#7c8b9c">последовательно</text>
+<path d="M16 42h18" stroke="currentColor" stroke-width="1.6"/><g transform="translate(42,42)"><use href="#ic"/></g>
+<path d="M50 42h14" stroke="currentColor" stroke-width="1.6"/><g transform="translate(72,42)"><use href="#ic"/></g>
+<path d="M80 42h18" stroke="currentColor" stroke-width="1.6"/>
+<text x="54" y="66" font-size="9" text-anchor="middle" fill="currentColor">Cэкв меньше</text>
+<text x="54" y="80" font-size="8.5" text-anchor="middle" fill="#7c8b9c">1/C = 1/C₁ + 1/C₂</text>
+<path d="M132 24v34" stroke="currentColor" stroke-width="1.6"/><path d="M196 24v34" stroke="currentColor" stroke-width="1.6"/>
+<text x="164" y="14" font-size="9" text-anchor="middle" fill="#7c8b9c">параллельно</text>
+<path d="M132 24h64M132 58h64" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(164,24)"><use href="#ic"/></g>
+<g transform="translate(164,58)"><use href="#ic"/></g>
+<text x="164" y="76" font-size="9" text-anchor="middle" fill="currentColor">Cэкв = C₁ + C₂</text>
+<text x="164" y="88" font-size="8.5" text-anchor="middle" fill="#7c8b9c">U одинаково</text>
+</svg><div class="cap">У конденсаторов всё наоборот по сравнению с резисторами — это любимая ловушка экзамена.</div></div></div>
+</section>
+
+<section class="sec" id="s2">
+<div class="note"><b>Главное:</b> I = U/R и I = E/(R + r). Соединения: R последовательно складываются, параллельно — 1/Rэкв = 1/R₁ + 1/R₂. Законы Кирхгофа: ΣI = 0 в узле и ΣE = Σ(I·R) в контуре.</div>
+
+<div class="q"><h3><span class="num">6</span>Закон Ома для участка и полной цепи</h3>
+<p>Участок: <b>I = U/R</b>. Полная цепь: <b>I = E/(R + r)</b>, где E — ЭДС, R — внешнее, r — внутреннее сопротивление. Единицы: I [А], U и E [В], R и r [Ом].</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<rect x="34" y="24" width="164" height="52" fill="none" stroke="currentColor" stroke-width="1.7"/>
+<circle cx="34" cy="50" r="12" fill="#fff" stroke="currentColor" stroke-width="1.7"/><text x="34" y="54" font-size="10" text-anchor="middle" fill="currentColor">E</text>
+<g transform="translate(34,74)"><use href="#ir"/></g><text x="34" y="94" font-size="9" text-anchor="middle" fill="currentColor">r</text>
+<g transform="translate(116,24)"><use href="#ir"/></g><text x="116" y="18" font-size="10" text-anchor="middle" fill="currentColor">R</text>
+<path d="M62 40h34" stroke="currentColor" stroke-width="1.5"/><path d="M96 40l-6-3v6z" fill="currentColor"/>
+<text x="78" y="34" font-size="9" fill="currentColor">I</text>
+<text x="152" y="66" font-size="10" fill="currentColor">I = E/(R+r)</text>
+</svg><div class="cap">Внутреннее r всегда «съедает» часть ЭДС — поэтому короткое замыкание даёт огромный ток.</div></div></div>
+
+<div class="q"><h3><span class="num">7</span>Резисторы: последовательно и параллельно</h3>
+<p>Последовательно: I одинаков, <b>Rэкв = R₁ + R₂ + ...</b> Параллельно: U одинаково, <b>1/Rэкв = 1/R₁ + 1/R₂</b> (для двух Rэкв = R₁·R₂/(R₁+R₂)).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<text x="58" y="14" font-size="9" text-anchor="middle" fill="#7c8b9c">последовательно</text>
+<path d="M14 36h16M54 36h18M96 36h16" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(46,36)"><use href="#ir"/></g>
+<g transform="translate(88,36)"><use href="#ir"/></g>
+<text x="46" y="24" font-size="9" text-anchor="middle" fill="currentColor">R₁</text>
+<text x="88" y="24" font-size="9" text-anchor="middle" fill="currentColor">R₂</text>
+<text x="58" y="58" font-size="9" text-anchor="middle" fill="currentColor">Rэкв = R₁ + R₂</text>
+<path d="M134 22v32M198 22v32" stroke="currentColor" stroke-width="1.6"/>
+<text x="166" y="14" font-size="9" text-anchor="middle" fill="#7c8b9c">параллельно</text>
+<path d="M134 22h64M134 54h64" stroke="currentColor" stroke-width="1.6"/>
+<g transform="rotate(90 166 22)"><use href="#ir"/></g>
+<g transform="rotate(90 166 54)"><use href="#ir"/></g>
+<text x="180" y="26" font-size="9" fill="currentColor">R₁</text>
+<text x="180" y="58" font-size="9" fill="currentColor">R₂</text>
+<text x="166" y="78" font-size="9" text-anchor="middle" fill="currentColor">1/R = 1/R₁ + 1/R₂</text>
+</svg><div class="cap">Параллельно эквивалентное сопротивление всегда меньше самого маленького из резисторов.</div></div></div>
+
+<div class="q"><h3><span class="num">8</span>Ветвь, узел, контур</h3>
+<p>Ветвь — участок из последовательных элементов с одним током. Узел — точка соединения трёх и более ветвей. Контур — замкнутый путь по ветвям, каждый узел проходится один раз. Пример: источник + 2 параллельных резистора = 3 ветви, 2 узла, 3 контура.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<rect x="30" y="20" width="170" height="54" fill="none" stroke="#9db4d0" stroke-width="1.3" stroke-dasharray="4 3"/>
+<path d="M30 47h170" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(115,47)"><use href="#ir"/></g>
+<circle cx="30" cy="20" r="3.5" fill="currentColor"/><circle cx="200" cy="20" r="3.5" fill="currentColor"/>
+<circle cx="30" cy="74" r="3.5" fill="currentColor"/><circle cx="200" cy="74" r="3.5" fill="currentColor"/>
+<text x="18" y="24" font-size="9" text-anchor="end" fill="currentColor">узел</text>
+<text x="208" y="86" font-size="9" fill="#7c8b9c">ветвь</text>
+<text x="70" y="40" font-size="9" fill="currentColor">контур</text>
+</svg><div class="cap">Узлы — точки с током-развилкой; контур — любой замкнутый обход.</div></div></div>
+
+<div class="q"><h3><span class="num">9</span>Разветвлённая цепь, параллельное R, L, C</h3>
+<p>Цепь с минимум 2 узлами и 3 ветвями. R, L, C подключены к двум общим узлам под одним напряжением U; общая проводимость равна сумме проводимостей: <b>Gэкв = G₁ + G₂ + ...</b></p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M40 20v52M192 20v52" stroke="currentColor" stroke-width="1.7"/>
+<path d="M40 20h30M86 20h106M40 46h30M86 46h106M40 72h30M86 72h106" stroke="currentColor" stroke-width="1.5"/>
+<g transform="translate(78,20)"><use href="#ir"/></g><text x="62" y="24" font-size="9" fill="currentColor">R</text>
+<g transform="translate(78,46)"><use href="#il"/></g><text x="62" y="50" font-size="9" fill="currentColor">L</text>
+<g transform="translate(78,72)"><use href="#ic"/></g><text x="62" y="76" font-size="9" fill="currentColor">C</text>
+<text x="116" y="14" font-size="9" text-anchor="middle" fill="#7c8b9c">все под U</text>
+<text x="200" y="46" font-size="9" fill="currentColor">U</text>
+</svg><div class="cap">Три параллельные ветви = три проводимости, которые просто складываются.</div></div></div>
+
+<div class="q"><h3><span class="num">10</span>Законы Кирхгофа</h3>
+<p>1-й (узлы): <b>ΣI = 0</b> — сумма втекающих равна сумме вытекающих. 2-й (контуры): <b>ΣE = Σ(I·R)</b>; знак «+», если направление совпадает с обходом контура.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<circle cx="116" cy="46" r="4" fill="currentColor"/>
+<path d="M52 30l56 14" stroke="currentColor" stroke-width="1.6"/><path d="M108 44l-7-4v7z" fill="currentColor"/>
+<path d="M56 66l54-16" stroke="currentColor" stroke-width="1.6"/><path d="M110 50l-2-7v7z" fill="currentColor"/>
+<path d="M122 46h64" stroke="currentColor" stroke-width="1.6"/><path d="M186 46l-7-3.5v7z" fill="currentColor"/>
+<text x="66" y="26" font-size="10" fill="currentColor">I₁</text>
+<text x="66" y="78" font-size="10" fill="currentColor">I₂</text>
+<text x="160" y="40" font-size="10" fill="currentColor">I₃</text>
+<text x="116" y="14" font-size="10" text-anchor="middle" fill="currentColor">I₁ + I₂ = I₃</text>
+</svg><div class="cap">Что втекло в узел, то и вытекло — заряд не копится.</div></div></div>
+
+<div class="q"><h3><span class="num">11</span>Баланс мощностей</h3>
+<p>Мощность источников равна мощности приёмников: <b>ΣPист = ΣPпотр</b>. Пример: E₁I₁ + E₂I₂ = I₁²R₁ + I₂²R₂ + I₃²R₃; если ток идёт против ЭДС, слагаемое E·I берётся со знаком «−».</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<rect x="16" y="26" width="82" height="34" rx="8" fill="#eef4fe" stroke="#3b6ec4"/>
+<text x="57" y="47" font-size="10" text-anchor="middle" fill="#1c4c86">ИСТОЧНИКИ</text>
+<text x="57" y="22" font-size="9" text-anchor="middle" fill="#7c8b9c">ΣE·I</text>
+<path d="M102 43h32" stroke="currentColor" stroke-width="1.8"/><path d="M134 43l-7-4v8z" fill="currentColor"/>
+<rect x="138" y="26" width="80" height="34" rx="8" fill="#f2f7fd" stroke="#9db4d0"/>
+<text x="178" y="47" font-size="10" text-anchor="middle" fill="#1c4c86">ПРИЁМНИКИ</text>
+<text x="178" y="22" font-size="9" text-anchor="middle" fill="#7c8b9c">Σ I²·R</text>
+</svg><div class="cap">Проверка решения: если баланс не сошёлся — ошибка в токах или в знаках.</div></div></div>
+
+<div class="q"><h3><span class="num">12</span>Последовательное соединение и комбинированная схема</h3>
+<p>Конец предыдущего элемента соединён с началом следующего, ток один. Пример: R₁, R₂, R₃ в линию, к крайним точкам цепочки параллельно подключены R₄ и R₅.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M20 44h22M62 44h18M100 44h18M138 44h22" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(44,44)"><use href="#ir"/></g>
+<g transform="translate(82,44)"><use href="#ir"/></g>
+<g transform="translate(120,44)"><use href="#ir"/></g>
+<text x="44" y="32" font-size="9" text-anchor="middle" fill="currentColor">R₁</text>
+<text x="82" y="32" font-size="9" text-anchor="middle" fill="currentColor">R₂</text>
+<text x="120" y="32" font-size="9" text-anchor="middle" fill="currentColor">R₃</text>
+<path d="M20 44v34h192V44" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<g transform="translate(74,78)"><use href="#ir"/></g><text x="74" y="92" font-size="9" text-anchor="middle" fill="currentColor">R₄</text>
+<g transform="translate(160,78)"><use href="#ir"/></g><text x="160" y="92" font-size="9" text-anchor="middle" fill="currentColor">R₅</text>
+</svg><div class="cap">Сначала R₁+R₂+R₃, потом этот участок — параллельно с R₄ и R₅.</div></div></div>
+
+<div class="q"><h3><span class="num">14</span>Последовательное соединение: эквивалентное сопротивление</h3>
+<p>Сопротивления складываются: <b>Rэкв = R₁ + R₂ + R₃</b>. Пример: 10 + 20 + 30 = <b>60 Ом</b>.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<path d="M14 40h26M52 40h22M90 40h22M128 40h22M166 40h26" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(40,40)"><use href="#ir"/></g><g transform="translate(78,40)"><use href="#ir"/></g><g transform="translate(116,40)"><use href="#ir"/></g><g transform="translate(154,40)"><use href="#ir"/></g>
+<text x="40" y="28" font-size="9" text-anchor="middle" fill="currentColor">10</text>
+<text x="78" y="28" font-size="9" text-anchor="middle" fill="currentColor">20</text>
+<text x="116" y="28" font-size="9" text-anchor="middle" fill="currentColor">30</text>
+<text x="154" y="28" font-size="9" text-anchor="middle" fill="currentColor">= ?</text>
+<text x="116" y="62" font-size="11" text-anchor="middle" fill="currentColor">Rэкв = 60 Ом</text>
+</svg><div class="cap">Ток через все одинаковый, напряжения складываются.</div></div></div>
+
+<div class="q"><h3><span class="num">28</span>Первый закон Кирхгофа — пример</h3>
+<p>ΣI = 0 в узле. Втекают I₁ = 3 А и I₂ = 2 А, вытекает I₃: 3 + 2 − I₃ = 0 → <b>I₃ = 5 А</b>.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<circle cx="120" cy="44" r="5" fill="currentColor"/>
+<path d="M50 24l64 18" stroke="currentColor" stroke-width="1.8"/><path d="M114 42l-8-4v8z" fill="currentColor"/>
+<path d="M56 62l58-16" stroke="currentColor" stroke-width="1.8"/><path d="M114 46l-3-8v8z" fill="currentColor"/>
+<path d="M128 44h62" stroke="currentColor" stroke-width="1.8"/><path d="M190 44l-7-3.5v7z" fill="currentColor"/>
+<text x="60" y="20" font-size="10" fill="currentColor">I₁ = 3 А</text>
+<text x="60" y="76" font-size="10" fill="currentColor">I₂ = 2 А</text>
+<text x="150" y="36" font-size="10" fill="currentColor">I₃ = 5 А</text>
+</svg><div class="cap">Знаки: втекающие «+», вытекающие «−» (или наоборот — важно не путать в одном уравнении).</div></div></div>
+
+<div class="q"><h3><span class="num">30</span>Смешанное соединение пассивных элементов</h3>
+<p>Комбинация последовательных и параллельных участков. Расчёт: цепь сворачивают к одному Rэкв, находят общий ток, затем «раскручивают» обратно по закону Ома и Кирхгофу.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<rect x="18" y="24" width="60" height="36" rx="8" fill="#eef4fe" stroke="#3b6ec4"/>
+<text x="48" y="38" font-size="9" text-anchor="middle" fill="#1c4c86">R₂||R₃</text>
+<text x="48" y="51" font-size="9" text-anchor="middle" fill="#1c4c86">→ R₂₃</text>
+<path d="M84 42h24" stroke="currentColor" stroke-width="1.6"/><path d="M108 42l-6-3v6z" fill="currentColor"/>
+<rect x="116" y="24" width="96" height="36" rx="8" fill="#f2f7fd" stroke="#9db4d0"/>
+<text x="164" y="38" font-size="9" text-anchor="middle" fill="#1c4c86">R₁ + R₂₃</text>
+<text x="164" y="51" font-size="9" text-anchor="middle" fill="#1c4c86">= Rэкв</text>
+<text x="116" y="74" font-size="9" text-anchor="middle" fill="#7c8b9c">свернули → нашли I → раскрутили</text>
+</svg><div class="cap">Порядок: сначала параллельные пары, потом последовательные, в конце — общий ток.</div></div></div>
+
+<div class="q"><h3><span class="num">35</span>Второй закон Кирхгофа — пример</h3>
+<p>ΣE = Σ(I·R). Контур с E₁ и E₂ (встречно) и R₁, R₂, обход по часовой: <b>E₁ − E₂ = I₁R₁ + I₂R₂</b>.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<rect x="34" y="22" width="164" height="52" fill="none" stroke="currentColor" stroke-width="1.7"/>
+<circle cx="34" cy="48" r="12" fill="#fff" stroke="currentColor" stroke-width="1.7"/><text x="34" y="52" font-size="9" text-anchor="middle" fill="currentColor">E₁</text>
+<g transform="translate(34,74)"><use href="#ir"/></g><text x="34" y="90" font-size="8" text-anchor="middle" fill="currentColor">R₁</text>
+<g transform="translate(116,22)"><use href="#ir"/></g><text x="116" y="16" font-size="8" text-anchor="middle" fill="currentColor">R₂</text>
+<circle cx="200" cy="48" r="12" fill="#fff" stroke="currentColor" stroke-width="1.7"/><text x="200" y="52" font-size="9" text-anchor="middle" fill="currentColor">E₂</text>
+<path d="M150 40h20" stroke="currentColor" stroke-width="1.4"/><path d="M170 40l-6-3v6z" fill="currentColor"/>
+<text x="116" y="70" font-size="9" text-anchor="middle" fill="#7c8b9c">обход по часовой</text>
+</svg><div class="cap">Если обход идёт от «−» к «+» — ЭДС плюс; от «+» к «−» — минус.</div></div></div>
+</section>
+
+<section class="sec" id="s3">
+<div class="note"><b>Главное:</b> P = U·I·cosφ [Вт], Q = U·I·sinφ [вар], S = U·I = √(P² + Q²) [ВА]. Треугольник: P и Q — катеты, S — гипотенуза, φ — угол между P и S.</div>
+
+<div class="q"><h3><span class="num">13</span>Активная, реактивная и полная мощность</h3>
+<p>P = U·I·cosφ — полезная работа и тепло; Q = U·I·sinφ — обмен энергией с полями L и C; S = U·I = √(P² + Q²).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M40 74h150" stroke="currentColor" stroke-width="1.7"/>
+<path d="M40 74L40 20" stroke="currentColor" stroke-width="1.7"/>
+<path d="M40 74L150 20" stroke="currentColor" stroke-width="2"/>
+<path d="M40 62a14 14 0 0 0 6-10" fill="none" stroke="#7c8b9c" stroke-width="1"/>
+<text x="70" y="88" font-size="10" text-anchor="middle" fill="currentColor">P = U·I·cosφ</text>
+<text x="24" y="46" font-size="10" text-anchor="middle" fill="currentColor">Q</text>
+<text x="112" y="42" font-size="10" fill="currentColor">S</text>
+<text x="58" y="52" font-size="9" fill="#7c8b9c">φ</text>
+<text x="150" y="92" font-size="9" fill="#7c8b9c">P — горизонт., Q — вертикаль</text>
+</svg><div class="cap">Чем меньше φ, тем ближе cosφ к 1 и тем меньше бесполезной реактивной мощности.</div></div></div>
+
+<div class="q"><h3><span class="num">29</span>Треугольники токов, сопротивлений, мощностей</h3>
+<p>Прямоугольные треугольники с углом φ между горизонтальным катетом и гипотенузой.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<g stroke="currentColor" stroke-width="1.5" fill="none">
+<path d="M22 60h44M22 60V24M22 60l44-36"/>
+<path d="M94 60h44M94 60V24M94 60l44-36"/>
+<path d="M166 60h44M166 60V24M166 60l44-36"/>
+</g>
+<text x="44" y="74" font-size="9" text-anchor="middle" fill="currentColor">R</text>
+<text x="116" y="74" font-size="9" text-anchor="middle" fill="currentColor">P</text>
+<text x="188" y="74" font-size="9" text-anchor="middle" fill="currentColor">Iа</text>
+<text x="10" y="44" font-size="9" text-anchor="middle" fill="currentColor">X</text>
+<text x="82" y="44" font-size="9" text-anchor="middle" fill="currentColor">Q</text>
+<text x="154" y="44" font-size="9" text-anchor="middle" fill="currentColor">Iр</text>
+<text x="52" y="54" font-size="8" fill="#7c8b9c">φ</text>
+<text x="124" y="54" font-size="8" fill="#7c8b9c">φ</text>
+<text x="196" y="54" font-size="8" fill="#7c8b9c">φ</text>
+<text x="116" y="92" font-size="9" text-anchor="middle" fill="#7c8b9c">сопротивления · мощности · токи</text>
+</svg><div class="cap">Одна и та же геометрия — меняются только буквы на катетах.</div></div></div>
+
+<div class="q"><h3><span class="num">32</span>Обозначения и единицы измерения</h3>
+<p>I — Ампер (А); U, E — Вольт (В); R, X, Z — Ом; G, B, Y — Сименс (См); P — Вт, Q — вар, S — В·А.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<rect x="14" y="20" width="46" height="24" rx="6" fill="#eef4fe" stroke="#3b6ec4"/><text x="37" y="36" font-size="10" text-anchor="middle" fill="#1c4c86">I — А</text>
+<rect x="66" y="20" width="52" height="24" rx="6" fill="#eef4fe" stroke="#3b6ec4"/><text x="92" y="36" font-size="10" text-anchor="middle" fill="#1c4c86">U — В</text>
+<rect x="124" y="20" width="52" height="24" rx="6" fill="#eef4fe" stroke="#3b6ec4"/><text x="150" y="36" font-size="10" text-anchor="middle" fill="#1c4c86">R — Ом</text>
+<rect x="182" y="20" width="38" height="24" rx="6" fill="#eef4fe" stroke="#3b6ec4"/><text x="201" y="36" font-size="10" text-anchor="middle" fill="#1c4c86">См</text>
+<rect x="14" y="54" width="62" height="24" rx="6" fill="#f2f7fd" stroke="#9db4d0"/><text x="45" y="70" font-size="10" text-anchor="middle" fill="#1c4c86">P — Вт</text>
+<rect x="82" y="54" width="66" height="24" rx="6" fill="#f2f7fd" stroke="#9db4d0"/><text x="115" y="70" font-size="10" text-anchor="middle" fill="#1c4c86">Q — вар</text>
+<rect x="154" y="54" width="66" height="24" rx="6" fill="#f2f7fd" stroke="#9db4d0"/><text x="187" y="70" font-size="10" text-anchor="middle" fill="#1c4c86">S — В·А</text>
+</svg><div class="cap">Проводимость в См = 1/Ом. Три мощности — три разные единицы.</div></div></div>
+</section>
+
+<section class="sec" id="s4">
+<div class="note"><b>Главное:</b> действующее значение U = Uм/√2 ≈ 0,707·Uм, ω = 2πf. В катушке ток отстаёт от напряжения на 90°, в конденсаторе — опережает на 90°. Полное сопротивление Z = √(R² + (Xл − Xс)²).</div>
+
+<div class="q"><h3><span class="num">16</span>Схема включения амперметра</h3>
+<p>Строго последовательно, в разрыв провода; Rа → 0. Параллельное включение вызовет короткое замыкание!</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<path d="M16 42h56M94 42h40M152 42h64" stroke="currentColor" stroke-width="1.7"/>
+<g transform="translate(83,42)"><use href="#iA"/></g>
+<g transform="translate(133,42)"><use href="#ir"/></g>
+<text x="133" y="30" font-size="9" text-anchor="middle" fill="currentColor">Rн</text>
+<text x="83" y="26" font-size="9" text-anchor="middle" fill="#7c8b9c">последовательно</text>
+<text x="116" y="66" font-size="9" text-anchor="middle" fill="#7c8b9c">Rа ≈ 0</text>
+</svg><div class="cap">Амперметр — «воротца», через которые ток обязан пройти.</div></div></div>
+
+<div class="q"><h3><span class="num">17</span>Параметры переменного тока</h3>
+<p>T [с] — период, f = 1/T [Гц] (в РФ 50 Гц), ω = 2πf = 2π/T [рад/с]. Амплитуда — пиковое значение. Действующее: I = Iм/√2 ≈ 0,707·Iм.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M14 48h204" stroke="#9db4d0" stroke-width="1.1"/>
+<path d="M14 48C28 14 44 14 58 48C72 82 88 82 102 48C116 14 132 14 146 48C160 82 176 82 190 48" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M14 26h190" stroke="#3b6ec4" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M14 33h190" stroke="#c0504d" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="196" y="24" font-size="8" fill="#3b6ec4">Uм</text>
+<text x="196" y="31" font-size="8" fill="#c0504d">0,707</text>
+<text x="58" y="94" font-size="8" text-anchor="middle" fill="#7c8b9c">T</text>
+<path d="M58 88h44" stroke="#7c8b9c" stroke-width="1"/><path d="M58 84v8M102 84v8" stroke="#7c8b9c" stroke-width="1"/>
+</svg><div class="cap">Вольтметр показывает действующее значение, а не амплитуду — это частая ошибка.</div></div></div>
+
+<div class="q"><h3><span class="num">18</span>Получение переменного тока</h3>
+<p>Вращение рамки в однородном магнитном поле (электромагнитная индукция). Уравнение: <b>e(t) = Eм·sin(ωt + ψ)</b>; график — синусоида, вектор — длина Eм под углом ψ.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<rect x="18" y="20" width="80" height="52" rx="4" fill="#f7fbff" stroke="#9db4d0"/>
+<text x="58" y="16" font-size="9" text-anchor="middle" fill="#7c8b9c">поле B</text>
+<rect x="42" y="32" width="34" height="28" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<path d="M76 38a16 16 0 0 1 0 16" fill="none" stroke="#c0504d" stroke-width="1.4"/>
+<path d="M84 42l-6 4 6 4z" fill="#c0504d"/>
+<path d="M124 62C136 32 150 32 162 62C174 92 188 92 200 62" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M112 62h104" stroke="#9db4d0" stroke-width="1.1"/>
+<text x="196" y="78" font-size="9" fill="currentColor">e(t)</text>
+</svg><div class="cap">Рамка повернулась — поток изменился — появилась ЭДС. Один оборот = один период.</div></div></div>
+
+<div class="q"><h3><span class="num">19</span>Цепь переменного тока с R и L</h3>
+<p>Xл = ωL = 2πfL; <b>Z = √(R² + Xл²)</b>; I = U/Z; ток отстаёт от напряжения на φ = arctg(Xл/R).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M16 34h36M70 34h16" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(52,34)"><use href="#ir"/></g>
+<g transform="translate(94,34)"><use href="#il"/></g>
+<text x="52" y="22" font-size="9" text-anchor="middle" fill="currentColor">R</text>
+<text x="94" y="18" font-size="9" text-anchor="middle" fill="currentColor">Xл</text>
+<text x="60" y="52" font-size="9" text-anchor="middle" fill="#7c8b9c">Z = √(R²+Xл²)</text>
+<g transform="translate(140,70)"><use href="#ax"/></g>
+<path d="M140 70L186 34" stroke="currentColor" stroke-width="1.8"/>
+<text x="176" y="26" font-size="9" fill="currentColor">U</text>
+<text x="112" y="70" font-size="9" fill="currentColor">I</text>
+<text x="130" y="34" font-size="9" fill="currentColor">Uл</text>
+</svg><div class="cap">Ток «плетётся» за напряжением — вектор U уходит вверх.</div></div></div>
+
+<div class="q"><h3><span class="num">20</span>Резонанс напряжений</h3>
+<p>В последовательной RLC при Xл = Xс, ω₀ = 1/√(L·C). Z = R (минимум), I = U/R (максимум), φ = 0, а Uл = Uс могут быть во много раз больше напряжения сети.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M14 66C40 66 34 20 58 20C82 20 76 66 100 66C124 66 118 20 142 20C166 20 160 66 184 66C198 66 202 66 212 66" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M14 92h200" stroke="#9db4d0" stroke-width="1.1"/><path d="M58 92v-72" stroke="#c0504d" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="58" y="90" font-size="8" text-anchor="middle" fill="#7c8b9c">ω₀</text>
+<text x="150" y="16" font-size="8" fill="#7c8b9c">Z(ω): минимум в резонансе</text>
+<text x="62" y="30" font-size="8" fill="#c0504d">Z = R</text>
+</svg><div class="cap">В резонансе цепь ведёт себя как одно активное сопротивление — но напряжения на L и C огромные.</div></div></div>
+
+<div class="q"><h3><span class="num">21</span>Резонанс токов</h3>
+<p>В параллельной RLC при Bл = Bс (Xл = Xс): общее сопротивление максимально, общий ток минимален (I = Iа), φ = 0, токи в ветвях Iл = Iс ≫ I.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M14 26h40M14 62h40M54 26v36" stroke="currentColor" stroke-width="1.6"/>
+<path d="M54 44h60" stroke="currentColor" stroke-width="1.6"/><path d="M114 44l-7-3.5v7z" fill="currentColor"/>
+<g transform="translate(78,26)"><use href="#il"/></g><g transform="translate(78,62)"><use href="#ic"/></g>
+<text x="150" y="30" font-size="9" fill="currentColor">Iл ⇄ Iс</text>
+<text x="150" y="48" font-size="9" fill="currentColor">из сети: I = Iа</text>
+<text x="150" y="66" font-size="9" fill="#7c8b9c">φ = 0</text>
+</svg><div class="cap">Энергия гуляет между L и C внутри контура, а сеть почти ничего не отдаёт.</div></div></div>
+
+<div class="q"><h3><span class="num">22</span>Диаграммы для чистых R, L, C</h3>
+<p>R: φ = 0, u и i в фазе. L: напряжение опережает ток на 90°. C: ток опережает напряжение на 90°.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M16 30h44" stroke="currentColor" stroke-width="1.8"/><path d="M60 30l-7-3.5v7z" fill="currentColor"/><text x="24" y="24" font-size="8" fill="currentColor">U,I</text><text x="16" y="44" font-size="8" fill="#7c8b9c">R</text>
+<path d="M132 40h40" stroke="currentColor" stroke-width="1.8"/><path d="M172 40l-7-3.5v7z" fill="currentColor"/><text x="132" y="54" font-size="8" fill="currentColor">I</text>
+<path d="M132 40v-30" stroke="#c0504d" stroke-width="1.8"/><path d="M132 10l-3.5 7h7z" fill="#c0504d"/><text x="108" y="16" font-size="8" fill="#c0504d">U</text><text x="132" y="66" font-size="8" fill="#7c8b9c">L: +90°</text>
+<path d="M16 62h40" stroke="currentColor" stroke-width="1.8"/><path d="M56 62l-7-3.5v7z" fill="currentColor"/><text x="16" y="76" font-size="8" fill="currentColor">I</text>
+<path d="M16 62v24" stroke="#c0504d" stroke-width="1.8"/><path d="M16 86l-3.5-7h7z" fill="#c0504d"/><text x="20" y="82" font-size="8" fill="#c0504d">U</text><text x="56" y="76" font-size="8" fill="#7c8b9c">C: −90°</text>
+<text x="150" y="88" font-size="9" fill="#7c8b9c">U↑ — опережение, U↓ — отставание</text>
+</svg><div class="cap">Запомни фразу: «в катушке напряжение вперёд, в конденсаторе — назад».</div></div></div>
+
+<div class="q"><h3><span class="num">27</span>Последовательная цепь RLC</h3>
+<p>X = Xл − Xс = ωL − 1/(ωC); <b>Z = √(R² + (Xл − Xс)²)</b>; I = U/Z; U = √(Uʀ² + (Uл − Uс)²); cosφ = R/Z; tgφ = (Xл − Xс)/R.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M14 34h30M64 34h20M94 34h20M124 34h20M154 34h40" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(49,34)"><use href="#ir"/></g><g transform="translate(79,34)"><use href="#il"/></g><g transform="translate(109,34)"><use href="#ic"/></g>
+<text x="49" y="22" font-size="9" text-anchor="middle" fill="currentColor">R</text>
+<text x="79" y="22" font-size="9" text-anchor="middle" fill="currentColor">L</text>
+<text x="109" y="22" font-size="9" text-anchor="middle" fill="currentColor">C</text>
+<g transform="translate(150,74)"><use href="#ax"/></g>
+<path d="M150 74L202 40" stroke="currentColor" stroke-width="1.8"/>
+<path d="M150 74L196 74" stroke="#3b6ec4" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="192" y="32" font-size="9" fill="currentColor">U</text>
+<text x="124" y="74" font-size="9" fill="currentColor">Uʀ</text>
+</svg><div class="cap">Uл и Uс направлены противоположно и частично гасят друг друга.</div></div></div>
+
+<div class="q"><h3><span class="num">31</span>Цепь с индуктивностью</h3>
+<p>Xл = ωL, активная мощность P = 0. u(t) опережает i(t) на четверть периода; вектор Uл — строго вверх (+90°).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M14 50h204" stroke="#9db4d0" stroke-width="1.1"/>
+<path d="M14 50C30 16 46 16 62 50C78 84 94 84 110 50C126 16 142 16 158 50" fill="none" stroke="#3b6ec4" stroke-width="2"/>
+<path d="M14 50C38 84 54 84 78 50C102 16 118 16 142 50C166 84 182 84 206 50" fill="none" stroke="#c0504d" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="118" y="14" font-size="9" fill="#3b6ec4">u(t) — опережает</text>
+<text x="118" y="88" font-size="9" fill="#c0504d">i(t)</text>
+</svg><div class="cap">Катушка «тормозит» ток: ЭДС самоиндукции не даёт ему быстро расти.</div></div></div>
+
+<div class="q"><h3><span class="num">33</span>Цепь с ёмкостью</h3>
+<p>Xс = 1/(ωC), P = 0. i(t) опережает u(t) на 90°; вектор Uс — строго вниз (−90°).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M14 50h204" stroke="#9db4d0" stroke-width="1.1"/>
+<path d="M14 50C38 84 54 84 78 50C102 16 118 16 142 50C166 84 182 84 206 50" fill="none" stroke="#2b7a47" stroke-width="2"/>
+<path d="M14 50C30 16 46 16 62 50C78 84 94 84 110 50C126 16 142 16 158 50" fill="none" stroke="#3b6ec4" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="118" y="14" font-size="9" fill="#2b7a47">i(t) — опережает</text>
+<text x="118" y="88" font-size="9" fill="#3b6ec4">u(t)</text>
+</svg><div class="cap">Ток успевает «проскочить» вперёд, пока конденсатор заряжается.</div></div></div>
+
+<div class="q"><h3><span class="num">34</span>Общий случай неразветвлённой цепи RLC</h3>
+<p>Z = √(R² + (Xл − Xс)²), I = U/Z. Вектор U — диагональ прямоугольника из Uʀ и (Uл − Uс).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M30 46h140" stroke="currentColor" stroke-width="1.3"/>
+<path d="M100 46V10" stroke="currentColor" stroke-width="1.3"/>
+<path d="M100 46v34" stroke="currentColor" stroke-width="1.3"/>
+<path d="M30 46L152 24" stroke="#3b6ec4" stroke-width="2"/>
+<text x="18" y="50" font-size="9" fill="currentColor">Uʀ</text>
+<text x="104" y="16" font-size="9" fill="currentColor">Uл</text>
+<text x="104" y="86" font-size="9" fill="currentColor">Uс</text>
+<text x="152" y="20" font-size="9" fill="#3b6ec4">U</text>
+<text x="60" y="34" font-size="8" fill="#7c8b9c">I</text>
+</svg><div class="cap">Работаешь как с двумя векторами: сначала Uл − Uс, потом складываешь с Uʀ.</div></div></div>
+
+<div class="q"><h3><span class="num">36</span>Формула напряжения, действующее значение, сдвиг фаз</h3>
+<p>u(t) = Uм·sin(ωt + ψu); U = Uм/√2 ≈ 0,707·Uм (показывают вольтметры); сдвиг фаз φ = ψu − ψi.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<path d="M14 46h204" stroke="#9db4d0" stroke-width="1.1"/>
+<path d="M14 46C34 12 50 12 70 46C90 80 106 80 126 46C146 12 162 12 182 46" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M14 40h190" stroke="#c0504d" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M14 32v28" stroke="#9db4d0" stroke-width="1"/>
+<text x="20" y="30" font-size="8" fill="#c0504d">0,707·Uм</text>
+<text x="172" y="16" font-size="8" fill="currentColor">Uм</text>
+<text x="8" y="30" font-size="8" fill="#7c8b9c">ψ</text>
+<text x="100" y="76" font-size="9" text-anchor="middle" fill="#7c8b9c">φ = ψu − ψi</text>
+</svg><div class="cap">ψ — это просто «сдвиг» синусоиды влево-вправо по оси времени.</div></div></div>
+
+<div class="q"><h3><span class="num">37</span>Коэффициент мощности и его повышение</h3>
+<p><b>cosφ = P/S = R/Z</b> — доля полной мощности, идущая в полезную работу. Повышают параллельным подключением батарей конденсаторов и заменой недогруженных двигателей.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M30 74h150" stroke="currentColor" stroke-width="1.6"/>
+<path d="M30 74L30 20" stroke="currentColor" stroke-width="1.6"/>
+<path d="M30 74L50 28" stroke="#3b6ec4" stroke-width="2"/>
+<path d="M30 74L140 74" stroke="#2b7a47" stroke-width="2"/>
+<text x="90" y="90" font-size="9" fill="#2b7a47">было</text>
+<text x="56" y="26" font-size="9" fill="#3b6ec4">S</text>
+<text x="14" y="46" font-size="9" fill="currentColor">Q</text>
+<text x="150" y="70" font-size="9" fill="currentColor">P = S·cosφ</text>
+<text x="150" y="84" font-size="9" fill="#7c8b9c">конденсаторы ↓Q</text>
+</svg><div class="cap">Цель компенсации — «уронить» Q, чтобы вектор S лёг почти на P.</div></div></div>
+
+<div class="q"><h3><span class="num">38</span>Характеристики переменного тока на волновой диаграмме</h3>
+<p>На синусоиде i(t) показывают: T (между соседними максимумами), Iм (высота пика), I = 0,707·Iм (пунктир) и ψ (смещение начала).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M14 50h204" stroke="#9db4d0" stroke-width="1.1"/>
+<path d="M32 50C48 16 64 16 80 50C96 84 112 84 128 50C144 16 160 16 176 50" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M14 28h190" stroke="#3b6ec4" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M14 36h190" stroke="#c0504d" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M80 50h64" stroke="#9db4d0" stroke-width="1"/><path d="M80 46v8M144 46v8" stroke="#9db4d0" stroke-width="1"/>
+<text x="112" y="94" font-size="8" text-anchor="middle" fill="#7c8b9c">T</text>
+<text x="180" y="26" font-size="8" fill="#3b6ec4">Iм</text>
+<text x="180" y="34" font-size="8" fill="#c0504d">0,707·Iм</text>
+<text x="14" y="82" font-size="8" fill="#7c8b9c">ψ</text>
+</svg><div class="cap">Четыре подписи, которые просят на доске: T, Iм, 0,707·Iм, ψ.</div></div></div>
+
+<div class="q"><h3><span class="num">39</span>Активное и индуктивное сопротивление</h3>
+<p>Z = √(R² + Xл²), I = U/Z, cosφ = R/Z. Ток отстаёт от напряжения на φ.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M16 30h34M64 30h14" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(48,30)"><use href="#ir"/></g><g transform="translate(86,30)"><use href="#il"/></g>
+<text x="48" y="18" font-size="9" text-anchor="middle" fill="currentColor">R</text>
+<text x="86" y="16" font-size="9" text-anchor="middle" fill="currentColor">L</text>
+<g transform="translate(140,74)"><use href="#ax"/></g>
+<path d="M140 74L192 36" stroke="currentColor" stroke-width="1.8"/>
+<text x="186" y="30" font-size="9" fill="currentColor">U</text>
+<text x="112" y="74" font-size="9" fill="currentColor">I, Uʀ</text>
+<text x="128" y="34" font-size="9" fill="currentColor">Uл</text>
+</svg><div class="cap">Гипотенуза уходит вверх-вправо — индуктивный характер.</div></div></div>
+
+<div class="q"><h3><span class="num">40</span>Активное и ёмкостное сопротивление</h3>
+<p>Z = √(R² + Xс²), I = U/Z, cosφ = R/Z. Ток опережает напряжение на φ.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M16 30h34M64 30h14" stroke="currentColor" stroke-width="1.6"/>
+<g transform="translate(48,30)"><use href="#ir"/></g><g transform="translate(86,30)"><use href="#ic"/></g>
+<text x="48" y="18" font-size="9" text-anchor="middle" fill="currentColor">R</text>
+<text x="86" y="16" font-size="9" text-anchor="middle" fill="currentColor">C</text>
+<g transform="translate(140,32)"><use href="#ax"/></g>
+<path d="M140 74L192 40" stroke="currentColor" stroke-width="1.8"/>
+<text x="186" y="34" font-size="9" fill="currentColor">U</text>
+<text x="112" y="32" font-size="9" fill="currentColor">I, Uʀ</text>
+<text x="128" y="88" font-size="9" fill="currentColor">Uс</text>
+</svg><div class="cap">Гипотенуза идёт вниз-вправо — ёмкостный характер, ток впереди.</div></div></div>
+
+<div class="q"><h3><span class="num">41</span>Цепи с разным набором элементов</h3>
+<p>Только R: Z = R, φ = 0. R + L: Z = √(R² + Xл²), φ > 0. R + C: Z = √(R² + Xс²), φ < 0. R + L + C: Xл > Xс — индуктивный, Xс > Xл — ёмкостный, Xл = Xс — резонанс.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<text x="20" y="20" font-size="9" fill="currentColor">R: φ = 0</text><path d="M20 30h30" stroke="currentColor" stroke-width="1.8"/><path d="M50 30l-7-3.5v7z" fill="currentColor"/>
+<text x="120" y="20" font-size="9" fill="currentColor">R+L: φ &gt; 0</text><path d="M120 30h30" stroke="currentColor" stroke-width="1.8"/><path d="M150 30l-7-3.5v7z" fill="currentColor"/><path d="M120 30v-24" stroke="#c0504d" stroke-width="1.6"/><path d="M120 6l-3.5 7h7z" fill="#c0504d"/>
+<text x="20" y="58" font-size="9" fill="currentColor">R+C: φ &lt; 0</text><path d="M20 68h30" stroke="currentColor" stroke-width="1.8"/><path d="M50 68l-7-3.5v7z" fill="currentColor"/><path d="M20 68v24" stroke="#2b7a47" stroke-width="1.6"/><path d="M20 92l-3.5-7h7z" fill="#2b7a47"/>
+<text x="120" y="58" font-size="9" fill="currentColor">резонанс: φ = 0</text><path d="M120 68h30" stroke="currentColor" stroke-width="1.8"/><path d="M150 68l-7-3.5v7z" fill="currentColor"/><text x="170" y="72" font-size="9" fill="#7c8b9c">Xл = Xс</text>
+</svg><div class="cap">Знак φ сразу говорит, чего в цепи больше — индуктивности или ёмкости.</div></div></div>
+
+<div class="q"><h3><span class="num">42</span>Формула и график синусоидального напряжения</h3>
+<p>u(t) = Uм·sin(ωt + ψ); U = Uм/√2 ≈ 0,707·Uм. На графике: амплитуда Uм, период T и уровень действующего значения.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M14 48h204" stroke="#9db4d0" stroke-width="1.1"/>
+<path d="M14 48C30 12 46 12 62 48C78 84 94 84 110 48C126 12 142 12 158 48C174 84 190 84 206 48" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M14 26h190" stroke="#3b6ec4" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M14 34h190" stroke="#c0504d" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="192" y="24" font-size="8" fill="#3b6ec4">Uм</text>
+<text x="176" y="32" font-size="8" fill="#c0504d">0,707·Uм</text>
+<text x="110" y="90" font-size="9" text-anchor="middle" fill="#7c8b9c">u(t) = Uм·sin(ωt + ψ)</text>
+</svg><div class="cap">Одна формула — и ты уже можешь нарисовать весь график.</div></div></div>
+</section>
+
+<section class="sec" id="s5">
+<div class="note"><b>Главное:</b> звезда — Iл = Iф, Uл = √3·Uф (380/220 В); треугольник — Uл = Uф, Iл = √3·Iф. Запоминалка: в звезде равны токи, в треугольнике равны напряжения.</div>
+
+<div class="q"><h3><span class="num">15</span>Мощность трёхфазной цепи</h3>
+<p>Несимметричная: P = Pа + Pв + Pс. Симметричная (одинаково для Y и Δ): <b>P = 3·Uф·Iф·cosφ = √3·Uл·Iл·cosφ</b>; Q = √3·Uл·Iл·sinφ; S = √3·Uл·Iл.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M116 50L52 22M116 50L180 22M116 50L116 82" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="52" cy="22" r="5" fill="#eaf1fc" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180" cy="22" r="5" fill="#eaf1fc" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="116" cy="82" r="5" fill="#eaf1fc" stroke="currentColor" stroke-width="1.5"/>
+<text x="36" y="18" font-size="9" fill="currentColor">A</text><text x="188" y="18" font-size="9" fill="currentColor">B</text><text x="124" y="90" font-size="9" fill="currentColor">C</text>
+<text x="140" y="50" font-size="9" fill="currentColor">P = √3·Uл·Iл·cosφ</text>
+<text x="140" y="64" font-size="8" fill="#7c8b9c">сдвиг фаз 120°</text>
+</svg><div class="cap">Три одинаковые фазы со сдвигом 120° дают постоянную суммарную мощность.</div></div></div>
+
+<div class="q"><h3><span class="num">23</span>Получение трёхфазной системы</h3>
+<p>В статоре три обмотки A, B, C сдвинуты на 120°; при вращении ротора наводятся три одинаковые ЭДС со сдвигом 120°. Схемы: «звезда» (Y, 3- или 4-проводная с нулём) и «треугольник» (Δ).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<circle cx="58" cy="46" r="30" fill="none" stroke="#9db4d0" stroke-width="1.2"/>
+<path d="M58 46L58 16M58 46L84 61M58 46L32 61" stroke="currentColor" stroke-width="1.7"/>
+<circle cx="58" cy="46" r="4" fill="currentColor"/>
+<text x="58" y="12" font-size="8" text-anchor="middle" fill="currentColor">A</text>
+<text x="90" y="70" font-size="8" fill="currentColor">B</text>
+<text x="22" y="70" font-size="8" fill="currentColor">C</text>
+<path d="M122 50L146 50M146 50L170 50" stroke="#9db4d0" stroke-width="0"/>
+<text x="122" y="30" font-size="9" fill="#7c8b9c">Y:</text>
+<path d="M132 66L152 34M152 34L172 66M172 66L132 66" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="186" y="34" font-size="9" fill="#7c8b9c">Δ:</text>
+<path d="M204 66L216 42L228 66Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+</svg><div class="cap">Три ЭДС сдвинуты на треть периода — в сумме дают Nearly 0 в нулевом проводе.</div></div></div>
+
+<div class="q"><h3><span class="num">24</span>Соединение звездой</h3>
+<p>Концы фаз X, Y, Z сведены в нулевую точку N, линейные провода идут от начал A, B, C. <b>Iл = Iф; Uл = √3·Uф ≈ 1,73·Uф</b> (380 В линейное и 220 В фазное).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M20 18h30M20 48h30M20 78h30" stroke="currentColor" stroke-width="1.7"/>
+<text x="8" y="22" font-size="9" fill="currentColor">A</text><text x="8" y="52" font-size="9" fill="currentColor">B</text><text x="8" y="82" font-size="9" fill="currentColor">C</text>
+<g transform="translate(66,18)"><use href="#ir"/></g><g transform="translate(66,48)"><use href="#ir"/></g><g transform="translate(66,78)"><use href="#ir"/></g>
+<path d="M78 18h22M78 48h22M78 78h22M100 18v60" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="100" cy="48" r="4" fill="currentColor"/><text x="108" y="52" font-size="10" fill="currentColor">N</text>
+<path d="M140 48h70" stroke="#7c8b9c" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="140" y="26" font-size="9" fill="currentColor">Iл = Iф</text>
+<text x="140" y="40" font-size="9" fill="currentColor">Uл = 1,73·Uф</text>
+<text x="140" y="68" font-size="9" fill="#7c8b9c">380 В / 220 В</text>
+</svg><div class="cap">Ток в линии тот же, что в фазе; а вот напряжения отличаются в 1,73 раза.</div></div></div>
+
+<div class="q"><h3><span class="num">25</span>Схема включения вольтметра</h3>
+<p>Строго параллельно участку или нагрузке; Rv → ∞, чтобы не влиять на цепь.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 84">
+<path d="M16 42h34M70 42h60M150 42h66" stroke="currentColor" stroke-width="1.7"/>
+<g transform="translate(50,42)"><use href="#ir"/></g>
+<g transform="translate(50,42)"><use href="#ir"/></g>
+<g transform="translate(130,42)"><use href="#ir"/></g>
+<path d="M50 42v22h80v-22" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<g transform="translate(90,64)"><use href="#iV"/></g>
+<text x="130" y="30" font-size="9" text-anchor="middle" fill="currentColor">Rн</text>
+<text x="90" y="16" font-size="9" text-anchor="middle" fill="#7c8b9c">параллельно</text>
+</svg><div class="cap">Вольтметр подключают к двум точкам схемы, а не «в линию».</div></div></div>
+
+<div class="q"><h3><span class="num">26</span>Соединение треугольником</h3>
+<p>Конец каждой фазы соединён с началом следующей (X–B, Y–C, Z–A). <b>Uл = Uф; Iл = √3·Iф ≈ 1,73·Iф</b>.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M60 20h92L106 78Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<g transform="translate(106,20)"><use href="#ir"/></g>
+<g transform="translate(83,49)"><use href="#ir"/></g>
+<g transform="translate(129,49)"><use href="#ir"/></g>
+<text x="60" y="14" font-size="9" text-anchor="middle" fill="currentColor">A</text>
+<text x="152" y="14" font-size="9" text-anchor="middle" fill="currentColor">B</text>
+<text x="100" y="92" font-size="9" text-anchor="middle" fill="currentColor">C</text>
+<text x="176" y="40" font-size="9" fill="#7c8b9c">Uл = Uф</text>
+<text x="176" y="56" font-size="9" fill="#7c8b9c">Iл = 1,73·Iф</text>
+</svg><div class="cap">Здесь уже ток в линии больше фазного — зеркально звезде.</div></div></div>
+
+<div class="q"><h3><span class="num">43</span>Соотношения Uф/Uл и Iф/Iл в Y и Δ</h3>
+<p>Звезда: Iл = Iф, Uл = √3·Uф. Треугольник: Uл = Uф, Iл = √3·Iф. Запоминалка: в «звезде» равны токи, в «треугольнике» равны напряжения.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M20 30L20 62M20 46L52 20M52 20L84 46M84 46L52 72M52 72L20 46" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="52" cy="46" r="4" fill="currentColor"/>
+<text x="52" y="90" font-size="9" text-anchor="middle" fill="currentColor">Y</text>
+<text x="128" y="30" font-size="9" fill="currentColor">Iл = Iф</text>
+<text x="128" y="46" font-size="9" fill="currentColor">Uл = 1,73·Uф</text>
+<text x="128" y="70" font-size="9" fill="currentColor">Δ: Uл = Uф</text>
+<text x="128" y="84" font-size="9" fill="currentColor">Iл = 1,73·Iф</text>
+</svg>
+<table><tr><th>Схема</th><th>Ток</th><th>Напряжение</th></tr>
+<tr><td>Звезда (Y)</td><td>Iл = Iф</td><td>Uл = √3·Uф</td></tr>
+<tr><td>Треугольник (Δ)</td><td>Iл = √3·Iф</td><td>Uл = Uф</td></tr></table></div></div>
+
+<div class="q"><h3><span class="num">44</span>Аварийные режимы в «треугольнике»</h3>
+<p>Обрыв линейного провода A: фазы AB и CA оказываются последовательно на линейном напряжении (напряжение на них падает вдвое), фаза BC работает нормально. Обрыв фазы нагрузки: ток исчезает только в ней, две другие работают под нормальным Uл.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<path d="M56 20h96L104 78Z" stroke="#9db4d0" stroke-width="1.7" fill="none"/>
+<path d="M56 20h40" stroke="#c0504d" stroke-width="2.6"/><path d="M96 20h36" stroke="#9db4d0" stroke-width="1.7" stroke-dasharray="5 4"/>
+<text x="58" y="14" font-size="9" fill="#c0504d">обрыв A</text>
+<text x="150" y="44" font-size="9" fill="#7c8b9c">AB, CA —</text>
+<text x="150" y="58" font-size="9" fill="#7c8b9c">последовательно</text>
+<text x="150" y="72" font-size="9" fill="#7c8b9c">U падает вдвое</text>
+</svg><div class="cap">BC при этом не замечает аварии и работает нормально.</div></div></div>
+
+<div class="q"><h3><span class="num">45</span>Аварийные режимы в «звезде»</h3>
+<p>С нулём: обрыв фазы — остальные работают нормально (N держит Uф); обрыв нуля при несимметричной нагрузке даёт перекос фаз, на слабо нагруженной напряжение подскакивает до Uл. Без нуля: две оставшиеся фазы соединяются последовательно на линейное напряжение.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<path d="M94 46L40 20M94 46L148 20M94 46L94 82" stroke="currentColor" stroke-width="1.7"/>
+<path d="M94 46L188 46" stroke="#c0504d" stroke-width="2"/>
+<path d="M176 40l10 12M186 40l-10 12" stroke="#c0504d" stroke-width="2"/>
+<circle cx="94" cy="46" r="4" fill="currentColor"/>
+<text x="112" y="38" font-size="8.5" fill="#c0504d">обрыв N</text>
+<text x="40" y="14" font-size="8.5" fill="currentColor">Uф</text>
+<text x="150" y="14" font-size="8.5" fill="currentColor">Uф</text>
+<text x="150" y="82" font-size="8.5" fill="currentColor">перекос фаз</text>
+</svg><div class="cap">Самый опасный случай: на «лёгкой» фазе до 380 В — техника выгорает.</div></div></div>
+
+<div class="q"><h3><span class="num">46</span>Схемы соединения генератора с нагрузкой</h3>
+<p>Возможны любые комбинации: Y–Y (с нулём или без), Y–Δ (самая частая: трансформатор в Y, двигатель в Δ), Δ–Y, Δ–Δ.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<text x="16" y="24" font-size="9" fill="currentColor">Генератор</text>
+<text x="146" y="24" font-size="9" fill="currentColor">Нагрузка</text>
+<path d="M20 40L34 62L48 40" stroke="#2f5b9e" stroke-width="1.6" fill="none"/>
+<text x="34" y="78" font-size="8" text-anchor="middle" fill="#7c8b9c">Y</text>
+<path d="M72 60h34" stroke="currentColor" stroke-width="1.4"/><path d="M106 60l-6-3v6z" fill="currentColor"/>
+<path d="M146 40L156 62L176 62L166 40Z" stroke="#2b7a47" stroke-width="1.6" fill="none"/>
+<text x="161" y="78" font-size="8" text-anchor="middle" fill="#7c8b9c">Δ</text>
+<text x="116" y="86" font-size="9" text-anchor="middle" fill="#7c8b9c">Y–Δ: трансформатор звездой, двигатель треугольником</text>
+</svg><div class="cap">Соединение генератора и нагрузки независимы — выбирают по напряжению и пуску.</div></div></div>
+</section>
+
+<section class="sec" id="s6">
+<div class="note"><b>Главное:</b> динистор — p-n-p-n ключ с порогом Uвкл; выпрямитель — мост из 4 (или 6) диодов; стабилизатор держит выход постоянным; усилитель класса A даёт минимум искажений, но КПД ≈ 25 %.</div>
+
+<div class="q"><h3><span class="num">47</span>Устройство и принцип действия динистора</h3>
+<p>Четырёхслойный p-n-p-n (три перехода), два вывода — анод и катод, без управляющего электрода. До Uвкл закрыт; при U ≥ Uвкл лавинный пробой среднего перехода — скачком открывается; закрывается при токе ниже тока удержания Iуд.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<rect x="42" y="30" width="24" height="30" fill="#eaf1fc" stroke="currentColor" stroke-width="1.4"/>
+<rect x="66" y="30" width="24" height="30" fill="#f7fbff" stroke="currentColor" stroke-width="1.4"/>
+<rect x="90" y="30" width="24" height="30" fill="#eaf1fc" stroke="currentColor" stroke-width="1.4"/>
+<rect x="114" y="30" width="24" height="30" fill="#f7fbff" stroke="currentColor" stroke-width="1.4"/>
+<text x="54" y="50" font-size="10" text-anchor="middle" fill="currentColor">p</text>
+<text x="78" y="50" font-size="10" text-anchor="middle" fill="currentColor">n</text>
+<text x="102" y="50" font-size="10" text-anchor="middle" fill="currentColor">p</text>
+<text x="126" y="50" font-size="10" text-anchor="middle" fill="currentColor">n</text>
+<path d="M20 45h22M138 45h34" stroke="currentColor" stroke-width="1.8"/>
+<text x="14" y="42" font-size="9" fill="currentColor">A</text><text x="176" y="42" font-size="9" fill="currentColor">K</text>
+<text x="44" y="76" font-size="8.5" fill="#7c8b9c">3 перехода · закрыт до Uвкл</text>
+<text x="44" y="88" font-size="8.5" fill="#7c8b9c">открыт до I &lt; Iуд</text>
+</svg><div class="cap">Это ключ-«защёлка»: открылся сам, закрыть можно только снизив ток.</div></div></div>
+
+<div class="q"><h3><span class="num">48</span>Однофазные и трёхфазные выпрямители</h3>
+<p>Однофазные: однополупериодный (1 диод, большие пульсации) и мостовой (4 диода, оба полупериода). Трёхфазные: Миткевича (3 диода) и Ларионова (6 диодов — самое гладкое напряжение).</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<text x="14" y="16" font-size="8.5" fill="#7c8b9c">1 диод</text>
+<path d="M14 30C24 12 34 12 44 30" fill="none" stroke="#c0504d" stroke-width="1.6" stroke-dasharray="3 2"/>
+<path d="M14 46C24 58 34 58 44 46" fill="none" stroke="#9db4d0" stroke-width="1.4"/>
+<path d="M54 22l8 8-8 8" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M74 30h28" stroke="currentColor" stroke-width="1.5"/>
+<text x="14" y="76" font-size="8.5" fill="#7c8b9c">мост</text>
+<path d="M120 40l14-14 14 14-14 14Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="134" y="44" font-size="9" text-anchor="middle" fill="currentColor">~</text>
+<text x="170" y="34" font-size="9" fill="currentColor">4 диода</text>
+<text x="170" y="50" font-size="9" fill="currentColor">6 диодов —</text>
+<text x="170" y="63" font-size="9" fill="currentColor">Ларионов</text>
+<text x="14" y="90" font-size="8.5" fill="#7c8b9c">Миткевича: 3 диода, нулевая схема</text>
+</svg><div class="cap">Больше «плеч» — меньше пульсаций: шесть ключей дают почти ровную линию.</div></div></div>
+
+<div class="q"><h3><span class="num">49</span>Стабилизаторы напряжения и тока</h3>
+<p>Держат выход постоянным при колебаниях сети и нагрузки. Параметрические (на стабилитроне, участок пробоя ВАХ) и компенсационные (сравнение с опорным, регулировка через транзистор); линейные и импульсные.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 92">
+<rect x="16" y="34" width="70" height="30" rx="8" fill="#eef4fe" stroke="#3b6ec4"/><text x="51" y="53" font-size="9" text-anchor="middle" fill="#1c4c86">Uвх</text>
+<path d="M90 49h26" stroke="currentColor" stroke-width="1.7"/><path d="M116 49l-6-3v6z" fill="currentColor"/>
+<rect x="120" y="34" width="60" height="30" rx="8" fill="#f2f7fd" stroke="#9db4d0"/><text x="150" y="53" font-size="9" text-anchor="middle" fill="#1c4c86">регулятор</text>
+<path d="M150 64v14h-40" stroke="#7c8b9c" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><path d="M110 78l6-3v6z" fill="#7c8b9c"/>
+<text x="112" y="92" font-size="8" fill="#7c8b9c">обратная связь · опора</text>
+<text x="188" y="53" font-size="9" fill="currentColor">Uвых = const</text>
+</svg><div class="cap">Схема Read: «выход не меняется» — за счёт сравнения с опорным уровнем.</div></div></div>
+
+<div class="q"><h3><span class="num">50</span>Усилители: классификация, параметры, классы</h3>
+<p>Параметры: Ki, Ku, Kp, входное и выходное сопротивление, полоса пропускания. Характеристики: амплитудная (АХ) и АЧХ.</p>
+<div class="figbox"><svg class="fig" viewBox="0 0 232 96">
+<text x="14" y="16" font-size="8.5" fill="#7c8b9c">A — весь период, КПД ≈ 25 %</text>
+<path d="M14 34C26 14 38 14 50 34C62 54 74 54 86 34" fill="none" stroke="#2f5b9e" stroke-width="1.8"/>
+<text x="100" y="16" font-size="8.5" fill="#7c8b9c">B — полпериода, до 78 %</text>
+<path d="M100 34C112 14 124 14 136 34M100 54C112 54 124 54 136 54" fill="none" stroke="#2b7a47" stroke-width="1.8"/>
+<text x="150" y="16" font-size="8.5" fill="#7c8b9c">AB — лучший для звука</text>
+<path d="M150 34C160 16 172 22 182 34C192 46 204 52 214 54" fill="none" stroke="#3b6ec4" stroke-width="1.8"/>
+<text x="14" y="78" font-size="8.5" fill="#7c8b9c">C и D — импульсные, КПД &gt; 90 %</text>
+<path d="M14 88h14v-10h14v10h14" fill="none" stroke="#7c8b9c" stroke-width="1.6"/>
+</svg><div class="cap">Держи в голове связку: класс A — качество, класс D — экономичность.</div></div></div>
+
+<div class="warn"><b>Красные ловушки:</b> у конденсаторов последовательно ёмкость <i>уменьшается</i>; амперметр параллельно = КЗ; действующее значение не равно амплитуде (0,707); при обрыве нуля в звезде на слабой фазе будет линейное напряжение; в звезде Uл больше Uф, в треугольнике — Iл больше Iф.</div>
+</section>
+
+<section class="sec" id="s7">
+<div class="ok"><b>Быстрая проверка — 10 вопросов.</b> Выбери вариант и нажми «Проверить». Внизу покажу, где ошибся.</div>
+<div id="quiz"></div>
+<button class="btn" id="go">Проверить</button>
+<div id="res"></div>
+
+<h2>Карманная шпаргалка</h2>
+<div class="copy" id="crib">F = (1/(4π·ε₀))·|q₁q₂|/r²   ε₀ = 8,85·10⁻¹²
+E = F/q   φ = Wп/q   U = φ₁ − φ₂ = A/q
+C = q/U   C = ε·ε₀·S/d   1/Cэкв = 1/C₁ + 1/C₂ (посл.)
+I = U/R   I = E/(R+r)   Rэкв = R₁+R₂ (посл.)
+1/Rэкв = 1/R₁ + 1/R₂ (пар.)   ΣI = 0   ΣE = Σ(I·R)
+P = U·I·cosφ   Q = U·I·sinφ   S = U·I = √(P²+Q²)
+f = 1/T   ω = 2πf   U = Uм/√2 ≈ 0,707·Uм
+Xл = ωL   Xс = 1/(ωC)   Z = √(R² + (Xл−Xс)²)
+резонанс: Xл = Xс, ω₀ = 1/√(LC), Z = R, I = U/R
+Y: Iл = Iф, Uл = √3·Uф   Δ: Uл = Uф, Iл = √3·Iф
+3 фазы: P = √3·Uл·Iл·cosφ, cosφ = P/S = R/Z</div>
+
+<h2>Вся тема за 10 секунд</h2>
+<div class="note"><b>Итог:</b> сначала заряды и поле (Кулон, E, φ, C), потом цепи постоянного тока (Ом, соединения, Кирхгоф, баланс мощностей), дальше переменный ток (синусоида, 0,707, векторы, Z, резонанс, cosφ) и трёхфазка (√3 и разница Y/Δ), а в конце — полупроводники: динистор, выпрямители, стабилизаторы, усилители с классами A–D.</div>
+</section>
+
+</div>
+</div>
+
+<script>
+var tabs=document.querySelectorAll('.tb'),secs=document.querySelectorAll('.sec');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+ tabs.forEach(function(x){x.classList.remove('on');});secs.forEach(function(x){x.classList.remove('on');});
+ b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
+ window.scrollTo({top:0,behavior:'smooth'});
+});});
+
+var QS=[
+{q:'Как включают амперметр?',a:['Параллельно нагрузке','Последовательно, в разрыв провода','Через трансформатор'],r:1},
+{q:'Последовательное соединение конденсаторов: ёмкость…',a:['Растёт','Не меняется','Уменьшается'],r:2},
+{q:'В звезде линейное напряжение…',a:['Равно фазному','Больше в 1,73 раза','Меньше в 1,73 раза'],r:1},
+{q:'В треугольнике линейный ток…',a:['Больше фазного в 1,73 раза','Равен фазному','Меньше фазного'],r:0},
+{q:'Резонанс напряжений: сопротивление цепи…',a:['Максимально, ток минимален','Z = R, ток максимален','Равно нулю'],r:1},
+{q:'Коэффициент мощности cosφ равен…',a:['P/S','Q/S','S/P'],r:0},
+{q:'Действующее значение синусоидального напряжения равно…',a:['Uм','0,707·Uм','1,41·Uм'],r:1},
+{q:'Обрыв нулевого провода в звезде при несимметричной нагрузке даёт…',a:['Ничего не меняется','Перекос фаз, на слабой фазе до Uл','Обрыв всех фаз'],r:1},
+{q:'КПД усилителя класса A примерно…',a:['75 %','25 %','Более 90 %'],r:1},
+{q:'Двухполупериодный мостовой выпрямитель содержит…',a:['1 диод','3 диода','4 диода'],r:2}
+];
+var box=document.getElementById('quiz'),h='';
+QS.forEach(function(it,i){
+ h+='<div class="qq" id="qq'+i+'"><b>'+(i+1)+'. '+it.q+'</b>';
+ it.a.forEach(function(a,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>';});
+ h+='</div>';
+});
+box.innerHTML=h;
+document.getElementById('go').addEventListener('click',function(){
+ var ok=0,msg='';
+ QS.forEach(function(it,i){
+  var el=document.querySelector('input[name="q'+i+'"]:checked');
+  var card=document.getElementById('qq'+i);
+  card.style.borderColor='#dee6f1';
+  if(el&&Number(el.value)===it.r){ok++;card.style.borderColor='#3f9e5f';}
+  else{card.style.borderColor='#c0504d';msg+='• '+(i+1)+': '+it.a[it.r]+'\n';}
+ });
+ var pct=Math.round(ok/QS.length*100);
+ var bar='';for(var k=0;k<10;k++){bar+=(k<Math.round(ok/QS.length*10))?'▓':'░';}
+ document.getElementById('res').innerHTML='Результат: '+ok+' из '+QS.length+' ('+pct+' %)<br>'+bar+(msg?'<br><span class="false">Повторить: </span><br><span class="false" style="white-space:pre-line">'+msg+'</span>':'<br><span class="true">Всё верно — можно идти на экзамен.</span>');
+});
+</script>
+</body>
+</html>
